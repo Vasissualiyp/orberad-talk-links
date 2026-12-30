@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { createLayer } from '../../src/actl_talk_links/static/layer.js';
-import { register } from '../../src/actl_talk_links/static/talk.js';
+import { createLayer } from '../../src/orberad_talk_links/static/layer.js';
+import { register } from '../../src/orberad_talk_links/static/talk.js';
 
 const A = 'box1/claude-a';
 const B = 'box1/codex-b';

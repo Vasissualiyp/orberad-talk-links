@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-pytest_plugins = ["agentctl_core.testing.isolation"]
+pytest_plugins = ["orberad.testing.isolation"]
 
 
 def pytest_collection_modifyitems(items):

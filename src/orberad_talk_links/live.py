@@ -6,10 +6,10 @@ import dataclasses
 import math
 from typing import Any
 
-from agentctl_core.kernel.clock import iso
-from agentctl_core.kernel.types import Event
+from orberad.kernel.clock import iso
+from orberad.kernel.types import Event
 
-from actl_talk_links import edges
+from orberad_talk_links import edges
 
 NAME = "talk-links"
 EVENT = "talk-links.edge"
@@ -108,7 +108,7 @@ LIVE: Live | None = None
 
 
 def _seconds(req: Any, name: str, default: float) -> float:
-    from agentctl_core.web.http import HttpError
+    from orberad.web.http import HttpError
 
     text = req.arg(name)
     if text is None:
@@ -124,7 +124,7 @@ def _seconds(req: Any, name: str, default: float) -> float:
 
 def route(req: Any) -> dict:
     """GET /api/x/talk-links/edges?start=&end="""
-    from agentctl_core.web.http import HttpError
+    from orberad.web.http import HttpError
 
     end = _seconds(req, "end", LIVE.now())
     start = _seconds(req, "start", end - edges.KEEP_S)

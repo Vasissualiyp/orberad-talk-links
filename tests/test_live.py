@@ -9,16 +9,16 @@ import time
 from types import SimpleNamespace
 
 import pytest
-from agentctl_core.kernel.clock import FakeClock, iso
-from agentctl_core.kernel.types import Event
-from agentctl_core.model.history import Page, TimelineEvent
-from agentctl_core.testing import web
-from agentctl_core.web import fixture
-from agentctl_core.web.http import HttpError
-from agentctl_core.web.routes.contrib import ApiRoutes
-from agentctl_core.web.sse.hub import Hub
+from orberad.kernel.clock import FakeClock, iso
+from orberad.kernel.types import Event
+from orberad.model.history import Page, TimelineEvent
+from orberad.testing import web
+from orberad.web import fixture
+from orberad.web.http import HttpError
+from orberad.web.routes.contrib import ApiRoutes
+from orberad.web.sse.hub import Hub
 
-from actl_talk_links import contributor, live
+from orberad_talk_links import contributor, live
 
 A, B = "box1/claude-a", "box1/codex-b"
 NOW = 1_900_000_000.0
@@ -63,7 +63,9 @@ def sent(t, frm=A, to=B):
 @pytest.fixture
 def running(monkeypatch):
     bus, backend = Bus(), Backend()
-    api = SimpleNamespace(bus=bus, log=logging.getLogger("actl.talk-links"), clock=FakeClock(NOW))
+    api = SimpleNamespace(
+        bus=bus, log=logging.getLogger("orberad.talk-links"), clock=FakeClock(NOW)
+    )
     made = live.Live(api)
     made.on_ready(SimpleNamespace(services=SimpleNamespace(get=lambda name, spec: backend)))
     monkeypatch.setattr(live, "LIVE", made)

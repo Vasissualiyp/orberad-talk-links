@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import * as logic from '../../src/actl_talk_links/static/talklogic.js';
+import * as logic from '../../src/orberad_talk_links/static/talklogic.js';
 
 const A = 'box1/claude-a';
 const B = 'box1/codex-b';

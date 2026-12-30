@@ -1,9 +1,9 @@
 {
-  "name": "actl-talk-links-dev",
+  "name": "orberad-talk-links-dev",
   "private": true,
   "type": "module",
   "license": "AGPL-3.0-or-later",
-  "description": "Development tools for the browser code of actl-talk-links. Nothing here is shipped.",
+  "description": "Development tools for the browser code of orberad-talk-links. Nothing here is shipped.",
   "devDependencies": {
     "@eslint/js": "^9.0.0",
     "eslint": "^9.0.0",

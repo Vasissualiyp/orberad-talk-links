@@ -11,8 +11,8 @@ import pytest
 
 pytest.importorskip("playwright.sync_api")
 
-from agentctl_core.testing import browser
-from agentctl_core.web.fixture import agent_refs
+from orberad.testing import browser
+from orberad.web.fixture import agent_refs
 from playwright.sync_api import expect
 
 from e2e.conftest import get, paired_graph, post

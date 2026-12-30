@@ -37,7 +37,7 @@ class Contributor:
     optional: tuple[str, ...] = ()
 
     def register(self, api: Any) -> None:
-        from agentctl_core.kernel.contrib import (
+        from orberad.kernel.contrib import (
             AssetBundle,
             Policy,
             RateCategory,
@@ -46,9 +46,9 @@ class Contributor:
             SseEvent,
             Worker,
         )
-        from agentctl_core.kernel.lazy import lazy
+        from orberad.kernel.lazy import lazy
 
-        from actl_talk_links import live
+        from orberad_talk_links import live
 
         live.LIVE = live.Live(api)
         add = api.points.contribute
@@ -57,7 +57,7 @@ class Contributor:
             Route(
                 "GET",
                 "/api/x/talk-links/edges",
-                lazy("actl_talk_links.live:route"),
+                lazy("orberad_talk_links.live:route"),
                 Policy(role="viewer", rate="talk-links", own_rate=True),
                 "Messages between agents in a window of time, without their text",
             ),

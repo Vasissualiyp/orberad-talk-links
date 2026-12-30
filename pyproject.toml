@@ -3,7 +3,7 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [project]
-name = "actl-talk-links"
+name = "orberad-talk-links"
 version = "0.1.0"
 description = "Shows messages between agents as links in the graph."
 readme = "README.md"
@@ -13,7 +13,7 @@ requires-python = ">=3.11"
 dependencies = []
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/actl_talk_links"]
+packages = ["src/orberad_talk_links"]
 
 [tool.ruff]
 line-length = 100

@@ -13,7 +13,7 @@ import pytest
 
 pytest.importorskip("playwright.sync_api")
 
-from agentctl_core.testing import browser, plugins, web
+from orberad.testing import browser, plugins, web
 from playwright.sync_api import expect
 
 from e2e.conftest import get, paired_graph
@@ -21,11 +21,11 @@ from e2e.conftest import get, paired_graph
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def actl(*args: str, sender: str = "") -> str:
+def orberad(*args: str, sender: str = "") -> str:
     """The command line, run by a person, or by the agent whose key `sender` is."""
     env = dict(os.environ)
     if sender:
-        env["ACTL_AGENT"] = sender
+        env["ORBERAD_AGENT"] = sender
     done = subprocess.run(
         [sys.executable, "-P", "-c", web.PERSON, *args],
         env=env,
@@ -38,7 +38,7 @@ def actl(*args: str, sender: str = "") -> str:
 
 
 def start(folder: Path) -> dict[str, Any]:
-    out = json.loads(actl("new", "--kind", "fake", "--dir", str(folder), "--json"))
+    out = json.loads(orberad("new", "--kind", "fake", "--dir", str(folder), "--json"))
     return out.get("agent") or out.get("card") or out
 
 
@@ -53,8 +53,8 @@ def test_a_message_between_two_agents_is_drawn_and_kept(
         line = page.locator(f'.tl[data-from="{one["ref"]}"][data-to="{two["ref"]}"]')
         expect(page.locator(".graph-svg .nd")).to_have_count(2)
         # a person's message has no sender and makes no line
-        actl("send", two["ref"], "from the person")
-        actl("send", two["ref"], "CANARY-7f3a", sender=one["key"])
+        orberad("send", two["ref"], "from the person")
+        orberad("send", two["ref"], "CANARY-7f3a", sender=one["key"])
         expect(line).to_be_attached()
         expect(line.locator(".tl-dot")).to_have_count(1)
         expect(page.locator(".tl")).to_have_count(1)

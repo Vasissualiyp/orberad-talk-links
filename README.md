@@ -1,6 +1,6 @@
-# actl-talk-links
+# orberad-talk-links
 
-See who is talking to whom: the graph of [agentctl-core](https://github.com/Vasissualiyp/agentctl-core) draws a line between two agents
+See who is talking to whom: the graph of [Orberad](https://github.com/Vasissualiyp/orberad) draws a line between two agents
 when one sends the other a message.
 
 <img src="docs/screenshots/graph.png" width="800" alt="The graph with a line from one agent to another and a dot running along it, and a line marked with three messages">
@@ -16,16 +16,16 @@ when one sends the other a message.
 
 ## What you need
 
-- [agentctl-core](https://github.com/Vasissualiyp/agentctl-core) with plugin interface 1.12 or newer (below 2).
+- [Orberad](https://github.com/Vasissualiyp/orberad) with plugin interface 1.12 or newer (below 2).
 - No program, service or Python package, and no other plugin.
 
 ## Install
 
-1. [Install agentctl-core](https://github.com/Vasissualiyp/agentctl-core#install).
+1. [Install Orberad](https://github.com/Vasissualiyp/orberad#install).
 2. Add the plugin:
 
    ```sh
-   actl plugin add https://github.com/Vasissualiyp/actl-talk-links
+   orberad plugin add https://github.com/Vasissualiyp/orberad-talk-links
    ```
 
 3. No configuration is needed. The one setting can go into `config.toml`:
@@ -35,30 +35,30 @@ when one sends the other a message.
    poll_s = 15
    ```
 
-4. Restart the server and reload the page: `actl web restart`.
-5. See that it works: open the graph. When one agent messages another (with its fleet tools, or `actl send`
+4. Restart the server and reload the page: `orberad web restart`.
+5. See that it works: open the graph. When one agent messages another (with its fleet tools, or `orberad send`
    inside an agent), a line appears.
 
 ### From a checkout
 
-Name the folder in the config file in place of `actl plugin add`, then restart the server:
+Name the folder in the config file in place of `orberad plugin add`, then restart the server:
 
 ```toml
 [plugins]
-paths = ["~/src/actl-talk-links"]
+paths = ["~/src/orberad-talk-links"]
 ```
 
 ### Update, switch off, remove
 
 ```sh
-actl plugin update talk-links      # for a plugin added from git
-actl plugin disable talk-links     # `actl plugin enable talk-links` turns it on again
-actl plugin remove talk-links      # keeps your settings; --purge deletes its stored data too
-actl web restart                    # after any of these
+orberad plugin update talk-links      # for a plugin added from git
+orberad plugin disable talk-links     # `orberad plugin enable talk-links` turns it on again
+orberad plugin remove talk-links      # keeps your settings; --purge deletes its stored data too
+orberad web restart                    # after any of these
 ```
 
 A checkout named in `[plugins] paths` is updated with `git pull` and removed by taking it out of the
-file. More: [plugins in agentctl-core](https://github.com/Vasissualiyp/agentctl-core/blob/main/docs/plugins.md).
+file. More: [plugins in Orberad](https://github.com/Vasissualiyp/orberad/blob/main/docs/plugins.md).
 
 ## Use it
 
@@ -99,7 +99,7 @@ No setting names a command, file or address.
 - Viewer devices see the same links as the owner. There is nothing to change or to trigger: one
   read-only route and one stream event.
 - The sender is what the sending machine claims. It is shown, never used to decide anything.
-- It reaches no network, file or program outside agentctl-core.
+- It reaches no network, file or program outside orberad.
 
 ## Limits / not verified yet
 
@@ -125,21 +125,21 @@ No setting names a command, file or address.
 
 ## Development
 
-With agentctl-core installed with its `[dev]` extra (`pip install -e 'agentctl-core[dev]'`) and
-Node's packages of agentctl-core in `node_modules`:
+With Orberad installed with its `[dev]` extra (`pip install -e 'orberad[dev]'`) and
+Node's packages of Orberad in `node_modules`:
 
 ```sh
 python -m pytest                    # unit, contract and browser tests
 scripts/check fast                  # formatting, lint, unit and node tests
 scripts/check e2e tests/e2e         # browser tests (Playwright with Chromium)
-actl plugin check .                 # the tree as the plugin manager sees it
+orberad plugin check .                 # the tree as the plugin manager sees it
 ```
 
 To try it by hand, load the checkout with a home of its own:
 
 ```sh
-ACTL_HOME=$(mktemp -d) PYTHONPATH=src ACTL_CONTRIB=actl_talk_links:contributor \
-  actl web serve --fixture
+ORBERAD_HOME=$(mktemp -d) PYTHONPATH=src ORBERAD_CONTRIB=orberad_talk_links:contributor \
+  orberad web serve --fixture
 ```
 
 ## Licence

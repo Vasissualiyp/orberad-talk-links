@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from actl_talk_links import edges
+from orberad_talk_links import edges
 
 A, B = "box1/claude-a", "box1/codex-b"
 T0 = 1_900_000_000.0

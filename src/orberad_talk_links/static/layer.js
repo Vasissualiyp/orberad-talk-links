@@ -7,7 +7,7 @@ import { alpha, curveDistance, MAX_DOTS, stepped, TAP_MS } from './talklogic.js'
 const KIND = 'talk-link';
 const REACH = { mouse: 12, phone: 16 };
 const MISSING =
-  'talk-links: this agentctl-core has no ctx.anchor/ctx.paint on graph layers; links are off';
+  'talk-links: this orberad has no ctx.anchor/ctx.paint on graph layers; links are off';
 
 /** What the lines look like now, to tell a tick that changes nothing. */
 function looks(feed) {
