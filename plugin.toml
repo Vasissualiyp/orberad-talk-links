@@ -1,0 +1,26 @@
+manifest = 1
+id = "talk-links"
+name = "Talk links"
+version = "0.1.0"
+description = "Shows messages between agents as links in the graph."
+license = "AGPL-3.0-or-later"
+
+[requires]
+core = ">=1.12,<2"
+
+[optional]
+
+[python]
+dependencies = []
+
+[system]
+commands = []
+services = []
+
+[uses]
+network = []
+files = []
+programs = []
+
+[entry]
+python = "actl_talk_links:contributor"
