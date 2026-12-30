@@ -1,5 +1,7 @@
 # orberad-talk-links
 
+<img src="docs/orberad.svg" align="right" width="72" alt="The logo of Orberad">
+
 See who is talking to whom: the graph of [Orberad](https://github.com/Vasissualiyp/orberad) draws a line between two agents
 when one sends the other a message.
 
